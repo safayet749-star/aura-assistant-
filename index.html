@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090D">
+<title>AURA</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body data-s="online">
+<canvas id="fx"></canvas>
+<div id="app">
+  <header>
+    <button class="ib" id="bHist" aria-label="Chats">☰</button>
+    <div class="brand"><h1 id="name">AURA</h1><span id="status" class="st">ONLINE</span></div>
+    <div class="hr"><button class="ib" id="bTools" aria-label="Tools">✦</button><button class="ib" id="bSet" aria-label="Settings">⚙</button></div>
+  </header>
+  <div class="stage"><div class="orb"><i></i><i></i><i></i></div></div>
+  <main id="log" aria-live="polite"></main>
+  <div class="sub">
+    <button class="chip" id="vt">Voice</button>
+    <button class="chip" id="stop">■ Stop speaking</button>
+    <button class="chip" id="clr">Clear chat</button>
+  </div>
+  <div class="bar">
+    <button class="ib mic" id="mic" aria-label="Microphone">🎤</button>
+    <input id="inp" placeholder="Ask anything · যেকোনো কিছু জিজ্ঞাসা করুন" autocomplete="off" enterkeyhint="send">
+    <button class="ib send" id="send" aria-label="Send">➤</button>
+  </div>
+</div>
+<div class="bd" id="bd"></div>
+
+<aside class="pn" id="hist">
+  <h2>Chats <button class="chip" id="newc">+ New</button></h2>
+  <div id="chats"></div>
+</aside>
+
+<section class="pn" id="tools">
+  <h2>Tools <button class="chip" data-x>Close</button></h2>
+  <div class="tabs">
+    <button class="chip on" data-t="tCalc">Calc</button><button class="chip" data-t="tNotes">Notes</button>
+    <button class="chip" data-t="tTasks">Tasks</button><button class="chip" data-t="tClock">Clock</button><button class="chip" data-t="tCode">Code</button>
+  </div>
+  <div class="tp on" id="tCalc"><input id="cd" readonly value="0" class="fld big"><div class="kp" id="kp"></div></div>
+  <div class="tp" id="tNotes"><textarea id="nt" class="fld" rows="9" placeholder="Write notes. Saved on this device automatically."></textarea></div>
+  <div class="tp" id="tTasks"><div class="row"><input id="tk" class="fld" placeholder="New task"><button class="chip" id="tkA">Add</button></div><div id="tkL"></div></div>
+  <div class="tp" id="tClock"><div class="clock" id="ck"></div><div class="st" id="cdt" style="text-align:center"></div></div>
+  <div class="tp" id="tCode">
+    <select id="cm" class="fld"><option value="Explain this code simply, step by step.">Explain</option><option value="Find the bugs in this code and give the fixed version.">Debug</option><option value="Refactor and optimize this code. Explain the changes briefly.">Optimize</option><option value="Write code for the following request.">Write code</option></select>
+    <textarea id="ci" class="fld" rows="6" placeholder="Paste code or describe what you need"></textarea>
+    <button class="chip on" id="cr">Run with AURA</button>
+    <div class="msg a" id="co" style="display:none;max-width:100%"></div>
+  </div>
+</section>
+
+<section class="pn" id="set">
+  <h2>Settings <button class="chip" data-x>Close</button></h2>
+  <label>Assistant name<input id="sN" class="fld" maxlength="20"></label>
+  <label class="row"><span>Voice replies</span><input type="checkbox" id="sV"></label>
+  <label>Speech language<select id="sL" class="fld"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="bn-BD">বাংলা (Bangladesh)</option><option value="bn-IN">বাংলা (India)</option></select></label>
+  <label>Theme<select id="sT" class="fld"><option value="cyan">Cyan</option><option value="blue">Electric blue</option><option value="ice">Ice</option></select></label>
+  <h3>AI connection</h3>
+  <p class="st2">AURA talks to the AI through a Netlify Function, so your key never reaches the browser. Add <b>ANTHROPIC_API_KEY</b> in Netlify → Site configuration → Environment variables, then redeploy.</p>
+  <button class="chip" id="tc">Test connection</button> <span id="cs" class="st2"></span>
+  <h3>Data</h3>
+  <button class="chip" id="wipe" style="color:#ff8fa3">Clear all local data</button>
+  <p class="st2">AURA v1.0.0</p>
+</section>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
